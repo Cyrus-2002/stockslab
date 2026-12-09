@@ -1,0 +1,32 @@
+# 本地运行数据与原始采集库（可能达到数十 GB，且含个人匿名对局）
+data/
+dist/
+node_modules/
+
+# 本地环境、密钥与证书
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# 日志、临时文件与系统文件
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Python 采集脚本缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 测试覆盖率与临时审计产物
+coverage/
+.nyc_output/
+playwright-report/
+test-results/

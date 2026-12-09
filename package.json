@@ -1,0 +1,17 @@
+{
+  "name": "pan-gan-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "盘感实验室：盘感与技术分析模拟训练（Node.js 20 单服务版）",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "import": "node scripts/import-csv.js"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

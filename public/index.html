@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-color-scheme="cn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#08090B">
+  <title>盘感实验室｜盘感与技术分析模拟训练</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/styles.css?v=20261205-event-ui">
+</head>
+<body>
+<div class="app-shell" id="app">
+
+  <!-- ============================== 首页 ============================== -->
+  <section class="view home" id="view-home">
+    <header class="home-top">
+      <div class="brand">
+        <span class="brand-mark">盘</span>
+        <div class="brand-text">
+          <b>盘感实验室</b>
+          <small>盘感 · 技术分析 · 事件解读训练</small>
+        </div>
+      </div>
+      <div class="icon-row">
+        <button class="icon-btn" id="btn-home-theories" aria-label="理论速查" title="理论速查">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM6.5 5a.5.5 0 0 0-.5.5V18c.6-.3 1.3-.5 2-.5H18V5z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-home-history" aria-label="战绩" title="战绩">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16v-2H4zm2-4h3V8H6zm5 0h3V4h-3zm5 0h3v-6h-3z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-home-settings" aria-label="设置" title="设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm9-2-1.9-.6a7.4 7.4 0 0 0-.7-1.7l.9-1.8-1.6-1.6-1.8.9a7.4 7.4 0 0 0-1.7-.7L14 3h-4l-.6 1.9a7.4 7.4 0 0 0-1.7.7l-1.8-.9-1.6 1.6.9 1.8a7.4 7.4 0 0 0-.7 1.7L1 12v4l1.9.6c.2.6.4 1.2.7 1.7l-.9 1.8 1.6 1.6 1.8-.9c.5.3 1.1.5 1.7.7L10 23h4l.6-1.9c.6-.2 1.2-.4 1.7-.7l1.8.9 1.6-1.6-.9-1.8c.3-.5.5-1.1.7-1.7L23 16z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="home-scroll">
+      <div class="hero">
+        <p class="eyebrow">盘感训练 · 模拟行情 · 不构成投资建议</p>
+        <h1>先看环境，<br>再做决策。</h1>
+        <p class="hero-lead">技术信号只是观察，环境才是因。每一次出手，都会被完整复盘。</p>
+        <div class="flow-line">
+          <span><b>01</b>看走势</span>
+          <i></i>
+          <span><b>02</b>十次决策</span>
+          <i></i>
+          <span><b>03</b>看复盘</span>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <article class="mode-card" id="card-tech">
+          <div class="mode-head">
+            <span class="mode-tag">技术模式</span>
+            <h2>K 线节点决策</h2>
+          </div>
+          <p>单只标的、10 个关键节点。练趋势、量价与仓位纪律。</p>
+          <ul class="mode-points">
+            <li>标准提示 / 盲测挑战</li>
+            <li>四维评分 + 逐笔复盘</li>
+          </ul>
+          <div class="mode-actions">
+            <button class="btn primary" id="btn-start-tech">开始训练</button>
+            <button class="btn ghost" id="btn-resume-tech" hidden>继续上次对局</button>
+          </div>
+        </article>
+
+        <article class="mode-card" id="card-event">
+          <div class="mode-head">
+            <span class="mode-tag alt">事件模式</span>
+            <h2>真实公告三选一</h2>
+          </div>
+          <p>回到公告发生的时点，只用当时信息做一次选择。</p>
+          <ul class="mode-points">
+            <li id="event-data-count">真实公告与历史日线 · 每局 10 个事件</li>
+            <li>20 日揭示 · 原文核验 · 方法卡图鉴</li>
+          </ul>
+          <div class="mode-actions">
+            <button class="btn primary" id="btn-start-event">开始训练</button>
+            <button class="btn ghost" id="btn-resume-event" hidden>继续上次训练</button>
+            <button class="btn ghost" id="btn-restart-event" hidden>重新开局</button>
+          </div>
+          <p class="mode-note">公告与行情可追溯；同业对照并非公告主体，历史结果不代表未来。</p>
+        </article>
+      </div>
+
+      <details class="config-card" id="config-panel">
+        <summary>
+          <span class="config-title">训练设置</span>
+          <small id="cfg-summary">标准提示 · 综合随机 · 经典全仓</small>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <div class="config-body">
+          <div class="config-row">
+            <span class="config-label">训练模式</span>
+            <div class="seg" id="cfg-mode">
+              <button data-value="hint" class="on">标准提示</button>
+              <button data-value="blind">盲测挑战</button>
+            </div>
+          </div>
+          <div class="config-row">
+            <span class="config-label">行情来源</span>
+            <div class="seg" id="cfg-source">
+              <button data-value="auto" class="on">综合随机</button>
+              <button data-value="procedural">经典剧本</button>
+              <button data-value="historical" id="cfg-source-hist">历史回放</button>
+            </div>
+          </div>
+          <div class="config-row">
+            <span class="config-label">涨跌配色</span>
+            <div class="seg" id="cfg-color">
+              <button data-value="cn" class="on">红涨绿跌</button>
+              <button data-value="intl">绿涨红跌</button>
+            </div>
+          </div>
+          <div class="config-row">
+            <span class="config-label">操作模式</span>
+            <div class="seg" id="cfg-op">
+              <button data-value="classic" class="on">经典一键全仓</button>
+              <button data-value="batch">专业分批</button>
+            </div>
+          </div>
+          <p class="config-hint" id="cfg-hint">标准提示模式会显示均线、支撑阻力与通俗技术提示条。</p>
+        </div>
+      </details>
+
+      <footer class="disclaimer" id="home-disclaimer">本网站行情仅供盘感与技术分析模拟训练，不构成任何投资建议。</footer>
+    </div>
+  </section>
+
+  <!-- ============================== 技术模式 ============================== -->
+  <section class="view tech" id="view-tech" hidden>
+    <header class="topbar">
+      <button class="icon-btn" id="btn-tech-back" aria-label="返回首页" title="返回首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3 9 12l5.7 5.7-1.4 1.4L6.2 12l7.1-7.1z"/></svg>
+      </button>
+      <div class="tb-left">
+        <span class="node-badge" id="tech-node-badge">节点 1/10</span>
+        <span class="alias" id="tech-alias">—</span>
+      </div>
+      <div class="tb-mid">
+        <div class="equity" id="tech-equity">¥100,000.00</div>
+        <div class="equity-sub" id="tech-equity-sub">收益率 +0.00%</div>
+      </div>
+      <div class="tb-right">
+        <button class="icon-btn" id="btn-tech-theories" aria-label="理论速查" title="理论速查">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM6.5 5a.5.5 0 0 0-.5.5V18c.6-.3 1.3-.5 2-.5H18V5z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-tech-settings" aria-label="设置" title="设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4zM4 11h16v2H4z"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="progress" id="tech-progress" aria-label="决策进度"></div>
+
+    <div class="chart-card">
+      <div class="chart-tools">
+        <div class="chip-group" id="tech-overlays">
+          <button data-value="ma" class="on">MA</button>
+          <button data-value="boll">BOLL</button>
+          <button data-value="sr" class="on">支撑阻力</button>
+        </div>
+        <div class="ma-readout" id="tech-ma-readout"></div>
+      </div>
+
+      <div class="canvas-wrap" id="tech-canvas-wrap">
+        <canvas id="tech-canvas-main"></canvas>
+        <canvas id="tech-canvas-overlay"></canvas>
+        <div class="hud" id="tech-hud" hidden></div>
+        <button class="back-latest" id="tech-back-latest" hidden>回到最新 →</button>
+        <div class="gesture-tip" id="tech-gesture-tip" hidden>单指左右拖看历史 · 双指缩放 · 长按查十字星</div>
+        <div class="feedback-float" id="tech-feedback" hidden></div>
+        <div class="drawdown-capsule" id="tech-drawdown" hidden></div>
+      </div>
+
+      <div class="sub-bar">
+        <div class="chip-group" id="tech-sub">
+          <button data-value="vol" class="on">VOL</button>
+          <button data-value="macd">MACD</button>
+          <button data-value="rsi">RSI</button>
+          <button data-value="kdj">KDJ</button>
+        </div>
+        <div class="sub-readout" id="tech-sub-readout"></div>
+      </div>
+
+      <div class="env-strip" id="tech-env"></div>
+      <div class="signal-bar" id="tech-signals"></div>
+    </div>
+
+    <div class="dock">
+      <div class="dock-secondary" id="tech-ratio-row" hidden>
+        <span class="ratio-label">仓位</span>
+        <div class="ratio-group" id="tech-ratio" hidden>
+          <button data-value="0.25">25%</button>
+          <button data-value="0.5">50%</button>
+          <button data-value="1" class="on">100%</button>
+        </div>
+      </div>
+      <button class="hold-btn" id="tech-hold" type="button">
+        <span class="hold-label" id="tech-hold-label">继续观望</span>
+        <span class="hold-sub" id="tech-hold-sub">本次不买入 · 直接看下一段</span>
+      </button>
+      <button class="main-btn" id="tech-main-btn" type="button">
+        <span class="main-label" id="tech-main-label">全仓买入</span>
+        <span class="main-sub" id="tech-main-sub">约 0 手</span>
+        <span class="main-progress" id="tech-main-progress" hidden><i></i></span>
+      </button>
+      <div class="dock-console">
+        <span id="tech-rules">A股 ±10% · 剩 10 次决策</span>
+        <div class="console-right">
+          <button class="mini-btn" id="tech-speed" type="button">1x</button>
+          <button class="mini-btn" id="tech-settle" type="button">提前结算</button>
+        </div>
+      </div>
+      <ol class="decision-log" id="tech-log" aria-label="决策日志"></ol>
+    </div>
+  </section>
+
+  <!-- ============================== 事件模式 ============================== -->
+  <section class="view event" id="view-event" hidden>
+    <header class="topbar">
+      <button class="icon-btn" id="btn-event-back" aria-label="返回首页" title="返回首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3 9 12l5.7 5.7-1.4 1.4L6.2 12l7.1-7.1z"/></svg>
+      </button>
+      <div class="tb-left">
+        <span class="node-badge alt" id="event-round-badge">第 1 次出手</span>
+        <span class="alias" id="event-date">—</span>
+      </div>
+      <div class="tb-mid">
+        <div class="equity" id="event-equity">100.00 万</div>
+        <div class="equity-sub" id="event-cum">累计 +0.00%</div>
+      </div>
+      <div class="tb-right">
+        <span class="gallery-chip" id="event-gallery">图鉴 0/10</span>
+        <button class="icon-btn" id="btn-event-theories" aria-label="方法图鉴" title="方法图鉴">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM6.5 5a.5.5 0 0 0-.5.5V18c.6-.3 1.3-.5 2-.5H18V5z"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="event-scroll" id="event-scroll">
+      <div id="event-body"></div>
+    </div>
+    <div class="event-dock" id="event-dock">
+      <button class="main-btn" id="event-main-btn" type="button">
+        <span class="main-label" id="event-main-label">点任意一只股票</span>
+        <span class="main-sub" id="event-main-sub">选中后在这里全仓买入</span>
+      </button>
+      <div class="dock-console" id="event-console"></div>
+    </div>
+  </section>
+
+  <!-- ============================== 复盘覆盖层 ============================== -->
+  <div class="review-overlay" id="review-overlay" hidden>
+    <header class="review-top">
+      <button class="text-btn" id="btn-review-close" type="button">返回</button>
+      <div class="review-title" id="review-title">复盘</div>
+      <button class="text-btn" id="btn-review-theories" type="button">理论速查</button>
+    </header>
+    <div class="review-scroll" id="review-scroll"></div>
+    <footer class="review-dock">
+      <button class="btn ghost" id="btn-review-mode" type="button">切换模式再战</button>
+      <button class="btn primary" id="btn-review-again" type="button">再来一局</button>
+    </footer>
+  </div>
+
+  <!-- ============================== 抽屉 ============================== -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+  <aside class="drawer" id="drawer-settings" hidden aria-label="设置">
+    <header class="drawer-head">
+      <h3>设置</h3>
+      <button class="text-btn" data-close-drawer type="button">完成</button>
+    </header>
+    <div class="drawer-body">
+      <div class="drawer-group">
+        <h4>局内立即生效</h4>
+        <div class="config-row"><span class="config-label">训练模式</span>
+          <div class="seg" id="set-mode"><button data-value="hint">标准提示</button><button data-value="blind">盲测挑战</button></div></div>
+        <div class="config-row"><span class="config-label">涨跌配色</span>
+          <div class="seg" id="set-color"><button data-value="cn">红涨绿跌</button><button data-value="intl">绿涨红跌</button></div></div>
+        <div class="config-row"><span class="config-label">主图指标</span>
+          <div class="seg multi" id="set-overlays">
+            <button data-value="ma">MA5/20</button><button data-value="ma60">MA60</button>
+            <button data-value="boll">BOLL</button><button data-value="sr">支撑阻力</button>
+          </div></div>
+        <div class="config-row"><span class="config-label">操作模式</span>
+          <div class="seg" id="set-op"><button data-value="classic">经典全仓</button><button data-value="batch">专业分批</button></div></div>
+        <div class="config-row"><span class="config-label">播放倍速</span>
+          <div class="seg" id="set-speed"><button data-value="1x">1x</button><button data-value="2x">2x</button><button data-value="instant">瞬移</button></div></div>
+      </div>
+      <div class="drawer-group">
+        <h4>下局生效</h4>
+        <div class="config-row"><span class="config-label">拟真手续费与滑点</span>
+          <div class="seg" id="set-fees"><button data-value="on">开启</button><button data-value="off">关闭</button></div></div>
+        <p class="config-hint">关闭后佣金、印花税与滑点归零；当前对局仍按开局设置计算。</p>
+      </div>
+      <div class="drawer-group">
+        <h4>数据</h4>
+        <button class="btn danger" id="btn-clear-history" type="button">清空本机战绩</button>
+        <p class="config-hint">战绩只保存在本机数据库，用于自我对照；不提供排行榜。</p>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="drawer-theories" hidden aria-label="理论速查">
+    <header class="drawer-head">
+      <h3>理论速查</h3>
+      <button class="text-btn" data-close-drawer type="button">关闭</button>
+    </header>
+    <div class="drawer-body" id="theories-body"></div>
+  </aside>
+
+  <aside class="drawer" id="drawer-history" hidden aria-label="战绩">
+    <header class="drawer-head">
+      <h3>战绩</h3>
+      <button class="text-btn" data-close-drawer type="button">关闭</button>
+    </header>
+    <div class="drawer-body" id="history-body"></div>
+  </aside>
+
+  <div class="modal-root" id="modal-root" hidden></div>
+  <div class="toast-root" id="toast-root" aria-live="polite"></div>
+</div>
+
+<script type="module" src="./src/app.js?v=20261205-event-ui"></script>
+</body>
+</html>
